@@ -154,12 +154,6 @@ export default function AdminDashboard() {
         <Link className="btn inline-flex mt-4" to="/admin/academic-setup">Open Academic Setup</Link>
       </div>
 
-      {profile?.role === "super_admin" && (
-        <div className="card mt-6 border-cyan-300/20">
-          <h2 className="text-xl font-black">Admin Bootstrap</h2>
-          <p className="muted mt-2">Need to grant another account admin access? Direct them to <code className="px-1.5 py-0.5 rounded bg-white/10 text-cyan-200 text-sm">/admin-bootstrap</code> with the setup code.</p>
-        </div>
-      )}
     </div>
   );
 }

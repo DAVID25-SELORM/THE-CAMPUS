@@ -1,14 +1,11 @@
-const defaultPublicAppUrl = "https://the-campus.vercel.app";
-
-function trimTrailingSlash(value) {
-  return value.replace(/\/+$/, "");
-}
+// the-campus.vercel.app is another organisation's site. Never send auth links there,
+// even if an old environment variable still names it.
+const FOREIGN_URL = /^https?:\/\/the-campus\.vercel\.app\/?$/i;
 
 export function getPublicAppUrl() {
-  const configuredUrl = import.meta.env.VITE_PUBLIC_APP_URL || import.meta.env.VITE_APP_URL;
-  const fallbackUrl = typeof window !== "undefined" ? window.location.origin : defaultPublicAppUrl;
-
-  return trimTrailingSlash(configuredUrl || defaultPublicAppUrl || fallbackUrl);
+  const configured = import.meta.env?.VITE_PUBLIC_APP_URL || import.meta.env?.VITE_APP_URL || "";
+  const url = configured && !FOREIGN_URL.test(configured) ? configured : window.location.origin;
+  return url.replace(/\/+$/, "");
 }
 
 export function getAuthRedirectUrl(path = "/") {

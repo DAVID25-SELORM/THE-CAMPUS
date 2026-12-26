@@ -37,7 +37,6 @@ import Tutors from "./pages/tutors/Tutors.jsx";
 // Admin pages
 import AdminDashboard from "./pages/admin/AdminDashboard.jsx";
 import AcademicSetup from "./pages/admin/AcademicSetup.jsx";
-import AdminBootstrap from "./pages/admin/AdminBootstrap.jsx";
 
 function PrivateRoute({ children }) {
   const { session, loading } = useAuth();
@@ -84,7 +83,6 @@ function AppRoutes() {
         {/* Account */}
         <Route path="verify"   element={<VerifyStudent />} />
         <Route path="profile"  element={<Profile />} />
-        <Route path="admin-bootstrap" element={<AdminBootstrap />} />
 
         {/* Core campus */}
         <Route path="dashboard"    element={<Dashboard />} />
